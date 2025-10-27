@@ -1,0 +1,50 @@
+<div class="form-container">
+  <h2>Contact Form</h2>
+
+  <form (ngSubmit)="onSubmit()" novalidate>
+    <!-- Name -->
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name"
+             [(ngModel)]="formData.name"
+             (blur)="validateName()"
+             required />
+      <small *ngIf="errors.name">{{ errors.name }}</small>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email"
+             [(ngModel)]="formData.email"
+             (blur)="validateEmail()"
+             required />
+      <small *ngIf="errors.email">{{ errors.email }}</small>
+    </div>
+
+    <!-- Phone -->
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <input type="text" id="phone" name="phone"
+             [(ngModel)]="formData.phone"
+             (blur)="validatePhone()"
+             required />
+      <small *ngIf="errors.phone">{{ errors.phone }}</small>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password"
+             [(ngModel)]="formData.password"
+             (blur)="validatePassword()"
+             required />
+      <small *ngIf="errors.password">{{ errors.password }}</small>
+    </div>
+
+    <button type="submit">Submit</button>
+
+    <p *ngIf="successMessage" class="success">{{ successMessage }}</p>
+  </form>
+</div>
+

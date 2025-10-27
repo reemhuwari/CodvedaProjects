@@ -1,0 +1,16 @@
+<header class="navbar">
+  <div class="container">
+    <h1 class="logo">MyBrand</h1>
+    <nav>
+      <ul class="nav-links" [class.active]="isMenuOpen">
+  <li><a routerLink="/" fragment="home" (click)="closeMenu()">Home</a></li>
+  <li><a routerLink="/features"  (click)="closeMenu()">Features</a></li>
+  <li><a routerLink="/about"  (click)="closeMenu()">About</a></li>
+  <li><a routerLink="/contact-form"  (click)="closeMenu()">Contact</a></li>
+</ul>
+
+      <button class="menu-toggle" (click)="toggleMenu()">☰</button>
+    </nav>
+  </div>
+</header>
+
